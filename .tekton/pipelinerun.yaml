@@ -1,0 +1,27 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: tester-run-
+  labels:
+    app.kubernetes.io/name: tester
+    backstage.io/kubernetes-id: tester
+    tekton.dev/pipeline: react-pipeline
+spec:
+  pipelineRef:
+    name: react-pipeline
+  params:
+    - name: git-url
+      value: "https://github.com/jordanpasildo-tmx-org/tester.git"
+    - name: git-revision
+      value: "main"
+    - name: component-id
+      value: "tester"
+  workspaces:
+    - name: shared-workspace
+      volumeClaimTemplate:
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 2Gi
